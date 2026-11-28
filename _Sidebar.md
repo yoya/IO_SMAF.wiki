@@ -11,6 +11,7 @@
 ### リンク
 
 - [GitHub リポジトリ](https://github.com/yoya/IO_SMAF)
+- [Packagist (yoya/io_smaf)](https://packagist.org/packages/yoya/io_smaf)
 
 ---
 
