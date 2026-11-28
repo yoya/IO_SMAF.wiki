@@ -43,6 +43,7 @@ composer を使わない場合は、IO_SMAF と IO_Bit の `IO` を PHP の incl
 | [設計](https://github.com/yoya/IO_SMAF/wiki/Design) | クラス構成、データの持ち方 (配列のキー)、parse の流れ、既知の制限 |
 | [利用方](https://github.com/yoya/IO_SMAF/wiki/Usage) | 読む・ダンプするコード例、サンプル |
 | [機能](https://github.com/yoya/IO_SMAF/wiki/API) | 公開メソッドの一覧 |
+| [SMAF 形式](https://github.com/yoya/IO_SMAF/wiki/Format) | SMAF の構造の解説 (入門から実務まで、図付き) |
 
 # テスト
 
