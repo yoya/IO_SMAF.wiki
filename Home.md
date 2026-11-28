@@ -13,7 +13,10 @@ SMAF は YAMAHA の携帯電話向けの着メロ・音楽データの形式で�
 
 PHP 5.6 以降と IO_Bit (`^4.0`) が必要です。ctype 拡張 (`ctype_alpha()`) を使います。
 
+yoya/io_smaf は Packagist に登録されていないので、Composer ではリポジトリを指定してから入れます。
+
 ```
+% composer config repositories.io_smaf vcs https://github.com/yoya/IO_SMAF
 % composer require yoya/io_smaf
 ```
 
