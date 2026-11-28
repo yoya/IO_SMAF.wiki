@@ -48,6 +48,16 @@ composer を使わない場合は、IO_SMAF と IO_Bit の `IO` を PHP の incl
 | [機能](https://github.com/yoya/IO_SMAF/wiki/API) | 公開メソッドの一覧 |
 | [SMAF 形式](https://github.com/yoya/IO_SMAF/wiki/Format) | SMAF の構造の解説 (入門から実務まで、図付き) |
 
+# 関連ライブラリ
+
+| ライブラリ | 関係 |
+|---|---|
+| [IO_Bit](https://github.com/yoya/IO_Bit/wiki) | バイト・ビット単位で読み書きする土台のライブラリ |
+| [IO_MFi](https://github.com/yoya/IO_MFi/wiki) | 同じく携帯電話の着信メロディに使われた形式 |
+| [IO_MIDI](https://github.com/yoya/IO_MIDI/wiki) | 同じく演奏データを持つ、標準 MIDI ファイルの形式 |
+
+ほかの音声の形式: [IO_SoundFont](https://github.com/yoya/IO_SoundFont/wiki), [IO_WAV](https://github.com/yoya/IO_WAV/wiki)。IO_* の全体は [IO_Bit の Wiki](https://github.com/yoya/IO_Bit/wiki) の一覧にあります。
+
 # テスト
 
 ```
