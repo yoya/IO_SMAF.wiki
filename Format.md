@@ -232,12 +232,13 @@ SMAF を読むプログラムでは、次の点に気を付けます。
 |---|---|
 | `xxd file.mmf` | バイト列をそのまま見る |
 | `ffmpeg -i file.mmf out.wav` | ADPCM のオーディオトラックだけの SMAF を WAV にする |
-| `php sample/smafdump.php file.mmf` | IO_SMAF でチャンクの入れ子とタグ、イベントを出す |
+| `php sample/smafdump.php file.mmf` | IO_SMAF でチャンクの入れ子とタグ、イベントを出す (`-f file.mmf -h` でバイト列も) |
+| `php sample/smafrebuild.php -f file.mmf -c` | IO_SMAF で作り直し、CRC を計算し直す |
 
 ## IO_SMAF でどこまで読めるか
 
 `MMMD` の中のチャンク、`CNTI` の 5 つの値、`OPDA` の `Dch` のタグ、`MTR` のヘッダと、Handy Phone Standard の `Mtsq` の一部のイベント (音、音色、バンク) を読みます。
-オーディオトラック (`ATR`) などは中身をバイト列のまま持ちます。書き出しはできません。
+オーディオトラック (`ATR`) などは中身をバイト列のまま持ちます。配列を書き換えて作り直すこと (build) もでき、そのとき CRC を計算し直せます。
 そのほかの制限は [[設計|Design]] の「既知の制限」にあります。
 
 ## 仕様

@@ -2,8 +2,8 @@
 
 IO_SMAF は、SMAF (Synthetic music Mobile Application Format、拡張子 .mmf) を解釈する PHP ライブラリです。
 SMAF は YAMAHA の携帯電話向けの着メロ・音楽データの形式です。
-チャンクの構造を配列に読み込み (parse)、ダンプし (dump) ます。作り直し (build) はありません。
-バイト単位の読み込みに [IO_Bit](https://github.com/yoya/IO_Bit) を使っています。
+チャンクの構造を配列に読み込み (parse)、ダンプし (dump)、配列からバイナリに作り直し (build) ます。
+バイト単位の読み書きに [IO_Bit](https://github.com/yoya/IO_Bit) を使っています。
 
 ライセンスは MIT です。
 
@@ -32,7 +32,8 @@ composer を使わない場合は、IO_SMAF と IO_Bit の `IO` を PHP の incl
 - ファイルチャンク (MMMD) と、その中のチャンクの読み込み
 - CNTI (コンテンツ情報) の値、OPDA の Dch チャンクのタグ (曲名 `ST` など) の読み込み
 - スコアトラック (MTR) のヘッダと、Handy Phone Standard のシーケンスデータ (Mtsq) の一部のイベントの読み込み
-- 構造のダンプ (`sample/smafdump.php`)
+- 構造のダンプ (`sample/smafdump.php`)。`-h` でチャンク・タグ・イベントごとのバイト列の 16 進ダンプも
+- 配列を書き換えてバイナリに作り直す (build)。大きさは計算し直し、CRC も計算し直せる。変更しなければ元のファイルとバイト単位で一致
 
 できないことは [[設計|Design]] の「既知の制限」にあります。
 
@@ -40,8 +41,8 @@ composer を使わない場合は、IO_SMAF と IO_Bit の `IO` を PHP の incl
 
 | ページ | 内容 |
 |---|---|
-| [設計](https://github.com/yoya/IO_SMAF/wiki/Design) | クラス構成、データの持ち方 (配列のキー)、parse の流れ、既知の制限 |
-| [利用方](https://github.com/yoya/IO_SMAF/wiki/Usage) | 読む・ダンプするコード例、サンプル |
+| [設計](https://github.com/yoya/IO_SMAF/wiki/Design) | クラス構成、データの持ち方 (配列のキー)、parse と build の流れ、既知の制限 |
+| [利用方](https://github.com/yoya/IO_SMAF/wiki/Usage) | 読む・書き換えて書き出す・ダンプするコード例、サンプル |
 | [機能](https://github.com/yoya/IO_SMAF/wiki/API) | 公開メソッドの一覧 |
 | [SMAF 形式](https://github.com/yoya/IO_SMAF/wiki/Format) | SMAF の構造の解説 (入門から実務まで、図付き) |
 
