@@ -241,6 +241,14 @@ SMAF を読むプログラムでは、次の点に気を付けます。
 オーディオトラック (`ATR`) などは中身をバイト列のまま持ちます。配列を書き換えて作り直すこと (build) もでき、そのとき CRC を計算し直せます。
 そのほかの制限は [[設計|Design]] の「既知の制限」にあります。
 
+## 奇数長チャンクと MMMD の末尾 CRC
+
+`handy.mmf` は、OPDA/Dch の奇数長タグ、奇数長の ATR チャンク、未知の奇数長トップレベルチャンクを同居させている。チャンク先頭を p、payload 長を n とすると、次は `p + 8 + n`。RIFF と同じ感覚で偶数位置へ切り上げると、次の識別子の先頭を 1 バイト落とす。
+
+外側の `MMMD` の size は末尾 CRC の 2 バイトまで含む。下位チャンクを走査する範囲と CRC フィールドを切り分けると、最後の 2 バイトを次のチャンクヘッダと誤読せずに済む。
+
+[テストデータ生成コード](https://github.com/yoya/IO_SMAF/blob/master/tests/data/make.php) · [テストの期待値](https://github.com/yoya/IO_SMAF/blob/master/tests/run.php)
+
 ## 仕様
 
 - YAMAHA の SMAF の仕様書 (以前は YAMAHA のサイトで公開されていたが、今は読めない)
