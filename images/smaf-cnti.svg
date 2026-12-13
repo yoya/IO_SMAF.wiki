@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400" font-family="sans-serif" font-size="12">
+  <rect width="800" height="400" fill="#fff"/>
+  <text x="20" y="26" font-size="15" font-weight="bold" fill="#222">CNTI の中身と Copy Status のビット (tests/data/handy.mmf)</text>
+  <text x="20" y="46" fill="#666" font-size="11">値の意味は vavi-sound のソースの注記による。ヤマハの仕様概要は 5 つの欄の名前と役割だけを載せている</text>
+  <g stroke="#333">
+    <rect x="20" y="62" width="110" height="34" fill="#e8e8e8"/><rect x="130" y="62" width="70" height="34" fill="#e8e8e8"/>
+    <rect x="200" y="62" width="70" height="34" fill="#cfe3ff"/><rect x="270" y="62" width="70" height="34" fill="#d6f0d0"/>
+    <rect x="340" y="62" width="70" height="34" fill="#fff6cc"/><rect x="410" y="62" width="70" height="34" fill="#ffe2b8"/>
+    <rect x="480" y="62" width="70" height="34" fill="#eadcff"/><rect x="550" y="62" width="230" height="34" fill="#ffd9ec"/>
+  </g>
+  <g text-anchor="middle" fill="#222" font-size="11">
+    <text x="75" y="83" font-family="monospace">"CNTI"</text><text x="165" y="83">大きさ 13</text>
+    <text x="235" y="83" font-family="monospace">00</text><text x="305" y="83" font-family="monospace">32</text>
+    <text x="375" y="83" font-family="monospace">01</text><text x="445" y="83" font-family="monospace">03</text>
+    <text x="515" y="83" font-family="monospace">02</text><text x="665" y="83" font-family="monospace">VN:test,</text>
+  </g>
+  <g text-anchor="middle" fill="#444" font-size="11">
+    <text x="235" y="112">Class</text><text x="305" y="112">Type</text><text x="375" y="112">Code Type</text>
+    <text x="445" y="112">Copy Status</text><text x="515" y="112">Copy Counts</text><text x="665" y="112">Option (任意)</text>
+  </g>
+  <g fill="#333" font-size="11">
+    <text x="20" y="140">Class: 0x00 がヤマハ。PDA など別の機器で同じ形式を使うときの区別に使う</text>
+    <text x="20" y="158">Type: 0x00〜0x0f と 0x30〜0x33 が着信メロディ、0x10〜0x1f と 0x40〜0x42 がカラオケ、0x20〜0x2f と 0x50〜0x53 が CM。ほかは予約</text>
+    <text x="20" y="176">Code Type: 0x00 Shift_JIS、0x01 ISO 8859-1、0x02 EUC-KR、0x03 HZ-GB-2312、0x04 Big5、0x05 KOI8-R、0x06 TCVN-5773</text>
+    <text x="90" y="194">0x20 UCS-2、0x21 UCS-4、0x22 UTF-7、0x23 UTF-8、0x24 UTF-16、0x25 UTF-32、0xff バイナリ。ほかは予約</text>
+    <text x="20" y="212">Copy Counts: コピー・移動のたびに 1 増やす。0xff は 255 回以上</text>
+  </g>
+  <text x="20" y="244" font-weight="bold" fill="#222">Copy Status (1 で「できない」)</text>
+  <g stroke="#333">
+    <rect x="20" y="254" width="60" height="34" fill="#eeeeee"/><rect x="80" y="254" width="60" height="34" fill="#eeeeee"/>
+    <rect x="140" y="254" width="60" height="34" fill="#eeeeee"/><rect x="200" y="254" width="60" height="34" fill="#eeeeee"/>
+    <rect x="260" y="254" width="60" height="34" fill="#eeeeee"/><rect x="320" y="254" width="60" height="34" fill="#ffe2b8"/>
+    <rect x="380" y="254" width="60" height="34" fill="#ffe2b8"/><rect x="440" y="254" width="60" height="34" fill="#ffe2b8"/>
+  </g>
+  <g text-anchor="middle" fill="#222" font-size="11">
+    <text x="50" y="275">予約</text><text x="110" y="275">予約</text><text x="170" y="275">予約</text><text x="230" y="275">予約</text><text x="290" y="275">予約</text>
+    <text x="350" y="275">編集</text><text x="410" y="275">保存</text><text x="470" y="275">転送</text>
+  </g>
+  <g text-anchor="middle" fill="#666" font-size="11">
+    <text x="50" y="304">b7</text><text x="110" y="304">b6</text><text x="170" y="304">b5</text><text x="230" y="304">b4</text><text x="290" y="304">b3</text><text x="350" y="304">b2</text><text x="410" y="304">b1</text><text x="470" y="304">b0</text>
+  </g>
+  <g fill="#333" font-size="11">
+    <text x="520" y="268">予約ビットは 1 で埋める</text>
+    <text x="520" y="286">handy.mmf の 03 は「保存と転送が</text>
+    <text x="520" y="302">できない」(予約ビットは 0 で、合成データ)</text>
+    <text x="20" y="336">Option: 「タグ 2 文字 + ':' + 値 + ','」の繰り返し。値の中の ',' は '\,'、'\' は '\\' と書く</text>
+    <text x="20" y="354">区切りを見分けられない文字コード (UTF-16 など) のときは、Option ではなく OPDA の Dch に書く</text>
+    <text x="20" y="372">ffmpeg の mmf 出力は、この Option の形の "VN:Lavf," を、CNTI ではなく OPDA の中身に直接書く</text>
+  </g>
+</svg>

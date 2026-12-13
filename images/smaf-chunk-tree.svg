@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" width="800" height="520" font-family="sans-serif" font-size="12">
+  <rect width="800" height="520" fill="#fff"/>
+  <text x="20" y="26" font-size="15" font-weight="bold" fill="#222">SMAF のチャンクの入れ子 (分かっている ID の全体)</text>
+  <text x="20" y="46" fill="#666" font-size="11">* は 4 文字目が番号 (トラック番号、文字コード、波形番号)。灰色は IO_SMAF が中身をバイト列のまま持つもの</text>
+  <rect x="20" y="60" width="760" height="446" fill="#f7f7f7" stroke="#333"/>
+  <text x="32" y="80" font-weight="bold" fill="#222"><tspan font-family="monospace">MMMD</tspan> File Chunk (大きさは末尾の CRC 2 バイトを含む)</text>
+  <g stroke="#333">
+    <rect x="36" y="92" width="170" height="40" fill="#cfe3ff"/>
+    <rect x="36" y="142" width="170" height="80" fill="#ffe2b8"/>
+    <rect x="216" y="92" width="270" height="170" fill="#d6f0d0"/>
+    <rect x="496" y="92" width="270" height="130" fill="#eeeeee"/>
+    <rect x="216" y="272" width="270" height="160" fill="#eeeeee"/>
+    <rect x="496" y="232" width="270" height="80" fill="#eeeeee"/>
+    <rect x="496" y="322" width="270" height="110" fill="#eeeeee"/>
+    <rect x="36" y="232" width="170" height="40" fill="#fff"/>
+  </g>
+  <g fill="#222">
+    <text x="46" y="110"><tspan font-family="monospace" font-weight="bold">CNTI</tspan> 必須・先頭</text>
+    <text x="46" y="125" font-size="11">Contents Info</text>
+    <text x="46" y="160"><tspan font-family="monospace" font-weight="bold">OPDA</tspan> Optional Data</text>
+    <g stroke="#333"><rect x="52" y="168" width="140" height="44" fill="#fff6cc"/></g>
+    <text x="60" y="186"><tspan font-family="monospace">Dch*</tspan> * = 文字コード</text>
+    <text x="60" y="203" font-size="11">タグ 2 + 長さ 2 + 値</text>
+    <text x="46" y="250" font-size="11" fill="#333">CRC (2 バイト)。チャンク</text>
+    <text x="46" y="264" font-size="11" fill="#333">ではないが MMMD の末尾</text>
+
+    <text x="226" y="110"><tspan font-family="monospace" font-weight="bold">MTR*</tspan> Score Track</text>
+    <text x="226" y="126" font-size="11">ヘッダ: 形式、種類、TimeBase、チャンネル状態</text>
+    <text x="236" y="148" font-size="11"><tspan font-family="monospace">MspI</tspan> Seek &amp; Phrase Info (任意)</text>
+    <text x="236" y="166" font-size="11"><tspan font-family="monospace">Mtsu</tspan> Setup Data (任意)</text>
+    <text x="236" y="184" font-size="11"><tspan font-family="monospace">Mtsq</tspan> Sequence Data (必須)</text>
+    <text x="236" y="202" font-size="11"><tspan font-family="monospace">Mtsp</tspan> Stream PCM Data (Mobile Standard)</text>
+    <text x="250" y="220" font-size="11"><tspan font-family="monospace">Mwa*</tspan> その中の波形 (vavi-sound)</text>
+    <text x="236" y="238" font-size="11">HV Data Chunk (Mobile Standard、ID 不明)</text>
+    <text x="236" y="254" font-size="11" fill="#555">IO_SMAF: Mtsu と Mtsq をイベント列として読む</text>
+
+    <text x="506" y="110"><tspan font-family="monospace" font-weight="bold">ATR*</tspan> PCM Audio Track</text>
+    <text x="506" y="126" font-size="11">ヘッダ: 形式、種類、Wave Type、TimeBase</text>
+    <text x="516" y="148" font-size="11"><tspan font-family="monospace">AspI</tspan> Seek &amp; Phrase Info (任意)</text>
+    <text x="516" y="166" font-size="11"><tspan font-family="monospace">Atsu</tspan> Setup Data (任意)</text>
+    <text x="516" y="184" font-size="11"><tspan font-family="monospace">Atsq</tspan> Sequence Data (必須)</text>
+    <text x="516" y="202" font-size="11"><tspan font-family="monospace">Awa*</tspan> Wave Data (* = 波形番号、最大 255)</text>
+
+    <text x="226" y="290"><tspan font-family="monospace" font-weight="bold">GTR*</tspan> Graphics Track</text>
+    <text x="236" y="310" font-size="11"><tspan font-family="monospace">Gtsu</tspan> Setup Data (必須)</text>
+    <text x="250" y="328" font-size="11"><tspan font-family="monospace">Gdpd</tspan> 表示パラメータ、<tspan font-family="monospace">Gcpd</tspan> パレット</text>
+    <text x="236" y="346" font-size="11"><tspan font-family="monospace">Gsq*</tspan> Sequence Data (1 個以上)</text>
+    <text x="236" y="364" font-size="11"><tspan font-family="monospace">Gftd</tspan> Font Data (任意)</text>
+    <text x="236" y="382" font-size="11"><tspan font-family="monospace">Gimd</tspan> Image Data (任意)</text>
+    <text x="250" y="400" font-size="11"><tspan font-family="monospace">Gig*</tspan> 画像、<tspan font-family="monospace">Gbm*</tspan> 2 値画像、<tspan font-family="monospace">Gln*</tspan> 外部リンク</text>
+    <text x="236" y="420" font-size="11" fill="#555">G で始まる子の ID は vavi-sound による</text>
+
+    <text x="506" y="250"><tspan font-family="monospace" font-weight="bold">MSTR</tspan> Master Track</text>
+    <text x="516" y="270" font-size="11"><tspan font-family="monospace">Mssq</tspan> Sequence Data</text>
+    <text x="516" y="290" font-size="11">コード名、調号、拍子、テンポ、小節線など</text>
+
+    <text x="506" y="340"><tspan font-family="monospace" font-weight="bold">MMMG</tspan> (go-smaf、vavi-sound)</text>
+    <text x="516" y="360" font-size="11"><tspan font-family="monospace">VOIC</tspan> 音色、<tspan font-family="monospace">SEQU</tspan> シーケンス</text>
+    <text x="516" y="378" font-size="11"><tspan font-family="monospace">EXVO</tspan> エクスクルーシブの音色</text>
+    <text x="516" y="396" font-size="11"><tspan font-family="monospace">EXWV</tspan> 波形 (vavi-sound)</text>
+    <text x="516" y="420" font-size="11" fill="#555">仕様概要には無い ID</text>
+  </g>
+  <text x="32" y="460" fill="#333" font-size="11">仕様概要 (ヤマハ): CNTI が必ず先頭で、その後に 1 個以上のトラック。同じ ID のチャンクを 2 つ置いてはいけない。</text>
+  <text x="32" y="478" fill="#333" font-size="11">トラックの ID の 4 文字目が番号なのは、同じ種類のトラックを複数置いても ID が重ならないようにするため。</text>
+  <text x="32" y="496" fill="#333" font-size="11">IO_SMAF が子を読むのは OPDA、Dch*、MTR* だけ。ATR*、GTR*、MSTR、MMMG などは中身をバイト列で持つ。</text>
+</svg>
